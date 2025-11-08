@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>@yield('title', 'Akuntansi - Kelola Keuangan Anda')</title>
+    <title>@yield('title', 'Edukasi Interaktif - Solusi Cerdas untuk Dunia Pendidikan')</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -10,7 +10,7 @@
     <style>
         /* CSS Tambahan untuk Tampilan Awal yang Elegan */
         .hero-section {
-            background: linear-gradient(to right, #dc3545, #8a0c1a); /* Gradient dari merah gelap ke merah tua */
+            background: linear-gradient(to right, #d253acff, #b312aaff); /* Gradient dari merah gelap ke merah tua */
             color: white;
             padding: 100px 0;
             text-align: center;
@@ -43,7 +43,7 @@
 
         .hero-section .btn-light {
             background-color: white;
-            color: #dc3545; /* Teks merah pada tombol putih */
+            color: #e97fd0ff; /* Teks merah pada tombol putih */
             border: 2px solid white;
         }
 
@@ -60,7 +60,7 @@
 
         .hero-section .btn-outline-light:hover {
             background-color: white;
-            color: #dc3545; /* Teks merah pada hover */
+            color: #e97fd0ff; /* Teks merah pada hover */
         }
 
         /* Penyesuaian jika ada footer */
@@ -77,76 +77,46 @@
     @stack('styles')
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
         <div class="container">
-            <a class="navbar-brand" href="{{ url('/dashboard') }}">Akuntansi</a>
+            <a class="navbar-brand" href="{{ url('/dashboard') }}">NailArt</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuTransaksi" data-bs-toggle="dropdown">
-                            Transaksi
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('journals.index') }}">Jurnal Umum</a></li>
-                            <li><a class="dropdown-item" href="{{ route('journals.penyesuaian') }}">Jurnal Penyesuaian</a></li>
-                            <li><a class="dropdown-item" href="{{ route('journals.penutup') }}">Jurnal Penutup</a></li>
-                            <li><a class="dropdown-item" href="{{ route('ledger.index') }}">Buku Besar</a></li>
-                            <li><a class="dropdown-item" href="{{ route('cashbank.index') }}">Kas & Bank</a></li>
-                        </ul>
-                    </li>
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- Dropdown Aktivitas -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="menuAktivitas" data-bs-toggle="dropdown">
+                Aktivitas
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="menuAktivitas">
+                <li><a class="dropdown-item" href="{{ route('pendaftaranpasien.index') }}">Pendaftaran Pasien</a></li>
+                <li><a class="dropdown-item" href="{{ route('pemeriksaandokter.index') }}">Pemeriksaan Dokter</a></li>
+                <li><a class="dropdown-item" href="{{ route('resepobat.index') }}">Resep Obat</a></li>
+                <li><a class="dropdown-item" href="{{ route('pemeriksaanlaboratorium.index') }}">Pemeriksaan Laboratorium</a></li>
+                <li><a class="dropdown-item" href="{{ route('pembayaran.index') }}">Pembayaran</a></li>
+                <li><a class="dropdown-item" href="{{ route('rekammedis.index') }}">Rekam medis</a></li>
+            </ul>
+        </li>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuMaster" data-bs-toggle="dropdown">
-                            Data Master
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('accounts.index') }}">Daftar Akun</a></li>
-                            <li><a class="dropdown-item" href="{{ route('periode-akuntansi.index') }}">Periode Akuntansi</a></li>
-                            <li><a class="dropdown-item" href="{{ route('units.index') }}">Unit / Departemen</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuMaster" data-bs-toggle="dropdown">
-                            Data Akademik Sekolah
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('siswa.index') }}">Daftar Siswa</a></li>
-                            <li><a class="dropdown-item" href="{{ route('periode-akuntansi.index') }}">Daftar Guru</a></li>
-                            <li><a class="dropdown-item" href="{{ route('units.index') }}">Jadwal Guru</a></li>
-                            <li><a class="dropdown-item" href="{{ route('produk.index') }}">Daftar Produk</a></li>
-                            <li><a class="dropdown-item" href="{{ route('supplier.index') }}">Daftar Supplier</a></li>
-                        </ul>
-                    </li>
+        <!-- Dropdown Data Master -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="menuMaster" data-bs-toggle="dropdown">
+                Data Master
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="menuMaster">
+                <li><a class="dropdown-item" href="{{ route('teknisi.index') }}">Teknisi</a></li>
+                <li><a class="dropdown-item" href="{{ route('produk.index') }}">Produk</a></li>
+                <li><a class="dropdown-item" href="{{ route('pelanggan.index') }}">Pelanggan</a></li>
+                <li><a class="dropdown-item" href="{{ route('karyawan.index') }}">Karyawan</a></li>  
+                <li><a class="dropdown-item" href="{{ route('promo.index') }}">Promo</a></li>  
+            </ul>
+        </li>
+    </ul>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuLaporan" data-bs-toggle="dropdown">
-                            Laporan
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('laporan.jurnal-umum') }}">Jurnal Umum</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.neraca-saldo') }}">Neraca Saldo</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.laba-rugi') }}">Laba Rugi</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.neraca') }}">Neraca</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.perubahan-modal') }}">Perubahan Modal</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.arus-kas') }}">Arus Kas</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuPengaturan" data-bs-toggle="dropdown">
-                            Pengaturan
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Manajemen User</a></li>
-                            <li>
-                                <form action="{{ route('transaksi.reset') }}" method="POST" onsubmit="return confirm('Yakin ingin mengosongkan semua data transaksi? Semua data akan dihapus secara permanen!')">
-                                    @csrf
-                                    <button class="btn btn-danger w-100" type="submit">
-                                        Kosongkan
+                   
                                     </button>
                                 </form>
                             </li>
@@ -183,10 +153,9 @@
     @if (!trim($__env->yieldContent('content')))
         <section class="hero-section">
             <div class="container">
-                <h1 class="animate_animated animate_fadeInDown">Aplikasi Akuntansi Modern</h1>
+                <h1 class="animate_animated animate_fadeInDown">NailArt+</h1>
                 <p class="lead animate_animated animate_fadeInUp">
-                    Kelola semua aspek keuangan bisnis Anda dengan mudah, akurat, dan efisien.
-                </p>
+                    Salon kecantikan kuku modern yang menghadirkan layanan nail art profesional, perawatan kuku, dan desain kreatif untuk membuat penampilan Anda semakin menawan.
                 <div class="mt-4 animate_animated animatefadeInUp animate_delay-1s">
                     @auth
                         <a href="{{ url('/dashboard') }}" class="btn btn-light me-3">
@@ -242,4 +211,4 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     @stack('scripts')
 </body>
-</html>
+</html> 

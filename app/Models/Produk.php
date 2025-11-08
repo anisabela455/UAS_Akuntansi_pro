@@ -9,14 +9,18 @@ class Produk extends Model
 {
     use HasFactory;
 
+    protected $table = 'produk';
 
-    protected $table = 'produks';
-
-    
     protected $fillable = [
         'nama',
-        'deskripsi',
-        'stok',
+        'kategori',
         'harga',
+        'stok',
+        'deskripsi',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

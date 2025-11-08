@@ -3,14 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Produk;
-use Illuminate\Http\Request; // ← ini penting!
+use Illuminate\Http\Request;
 
 class ProdukController extends Controller
 {
     public function index()
     {
-        $produks = Produk::all();
-        return view('produk.index', compact('produks'));
+        $produk = Produk::all();
+        return view('produk.index', compact('produk'));
     }
 
     public function create()
@@ -20,8 +20,17 @@ class ProdukController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate([
+            'nama' => 'required|string|max:255',
+            'kategori' => 'required|string|max:255',
+            'harga' => 'required|numeric',
+            'stok' => 'required|integer',
+            'deskripsi' => 'nullable|string',
+        ]);
+
         Produk::create($request->all());
-        return redirect()->route('produk.index')->with('success', 'Produk berhasil ditambahkan.');
+
+        return redirect()->route('produk.index')->with('success', 'Data produk berhasil ditambahkan.');
     }
 
     public function edit($id)
@@ -32,15 +41,25 @@ class ProdukController extends Controller
 
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'nama' => 'required|string|max:255',
+            'kategori' => 'required|string|max:255',
+            'harga' => 'required|numeric',
+            'stok' => 'required|integer',
+            'deskripsi' => 'nullable|string',
+        ]);
+
         $produk = Produk::findOrFail($id);
         $produk->update($request->all());
-        return redirect()->route('produk.index')->with('success', 'Produk berhasil diperbarui.');
+
+        return redirect()->route('produk.index')->with('success', 'Data produk berhasil diperbarui.');
     }
 
     public function destroy($id)
     {
         $produk = Produk::findOrFail($id);
         $produk->delete();
-        return redirect()->route('produk.index')->with('success', 'Produk berhasil dihapus.');
+
+        return redirect()->route('produk.index')->with('success', 'Data produk berhasil dihapus.');
     }
 }

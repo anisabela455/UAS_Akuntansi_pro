@@ -3,21 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nama Perusahaan Akuntansi Anda - Solusi Keuangan Terpercaya</title>
+    <title>NailArt+
+Tren nail art + tutorial + booking salon.</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <style>
-        /* Variabel Warna */
-        :root {
-            --primary-color: #2C3E50; /* Dark Blue */
-            --accent-color: #3498DB;  /* Bright Blue */
-            --light-bg: #F8F9FA;     /* Off-white */
-            --dark-text: #333333;
-            --light-text: #FFFFFF;
-            --gray-text: #7F8C8D;
-            --danger-color: #E74C3C; /* Red for Logout */
+            /* About Me Section */
+    .about-me {
+        background-color: var(--light-text);
+        color: var(--dark-text);
+        padding: 80px 20px;
+    }
+
+    .about-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 40px;
+    }
+
+    .about-photo {
+        flex: 1 1 300px;
+        text-align: center;
+    }
+
+    .about-photo img {
+    width: 250px;       /* lebih sempit */
+    height: 380px;      /* lebih tinggi → jadi persegi panjang ke bawah */
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px #F3E5F5(0,0,0,0.15);
+    }
+
+    .about-content {
+        flex: 1 1 500px;
+    }
+
+    .about-content h3.discover-text {
+        color: var(--accent-color);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    }
+
+    .about-content h2 {
+        color: var(--primary-color);
+        font-size: 2.2em;
+        margin-bottom: 20px;
+    }
+
+    .about-content p {
+        font-size: 1.05em;
+        color: #CE93D8;
+        margin-bottom: 15px;
+    }
+
+    .about-details {
+        background-color: var(--light-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px #6A1B9A(0,0,0,0.05);
+    }
+
+    .about-details p {
+        margin: 6px 0;
+        font-size: 0.95em;
+        color: #FFFFFF;
+    }
+
+    .about-me .btn {
+        background-color: var(--accent-color);
+        color: var(--light-text);
+        font-weight: 600;
+    }
+
+    .about-me .btn:hover {
+        background-color: var(--primary-color);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .about-container {
+            flex-direction: column;
+            text-align: center;
         }
+
+        .about-details {
+            text-align: left;
+        }
+
+        .about-photo img {
+            width: 220px;
+            height: 220px;
+        }
+    }
+
+       /* Variabel Warna */
+:root {
+    --primary-color: #F48FB1;   /* Pink utama */
+    --accent-color: #FFEB3B;    /* Kuning cerah */
+    --light-bg: #FFF9C4;        /* Kuning pastel background */
+    --dark-text: #212121;       /* Teks gelap elegan */
+    --light-text: #ed2ecaff;      /* Putih */
+    --gray-text: #F8BBD0;       /* Pink pastel */
+    --danger-color: #f125b0ff;    /* Pink tua */
+}
 
         /* Base Styles */
         body {
@@ -77,7 +171,7 @@
         }
 
         .btn-primary:hover {
-            background-color: #2980B9; /* Darker accent */
+            background-color: #FFEB3B;  /* Darker accent */
         }
 
         .btn-secondary {
@@ -86,7 +180,7 @@
         }
 
         .btn-secondary:hover {
-            background-color: #212F3D; /* Darker primary */
+            background-color: #FFF9C4;  /* Darker primary */
         }
 
         .btn-outline-primary {
@@ -111,84 +205,85 @@
         }
 
         .btn-danger:hover {
-            background-color: #C0392B; /* Darker red */
+            background-color: #FFF9C4;  ; /* Darker red */
         }
 
-        /* Header & Navbar */
-        .main-header {
-            background-color: var(--light-text);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            padding: 15px 0;
-        }
+       /* Header & Navbar */
+.main-header {
+    background-color: #FFFFFF; /* Putih */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    padding: 15px 0;
+}
 
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        .navbar-brand img {
-            height: 40px; /* Adjust as needed */
-        }
+.navbar-brand img {
+    height: 40px;
+}
 
-        .nav-links {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-        }
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
 
-        .nav-links li {
-            margin-left: 30px;
-            position: relative;
-        }
+.nav-links li {
+    margin-left: 30px;
+    position: relative;
+}
 
-        .nav-links a {
-            color: var(--primary-color);
-            font-weight: 500;
-            padding: 10px 0;
-            display: block;
-        }
+.nav-links a {
+    color: #F48FB1; /* Pink lembut */
+    font-weight: 500;
+    padding: 10px 0;
+    display: block;
+}
 
-        .nav-links a:hover {
-            color: var(--accent-color);
-        }
+.nav-links a:hover {
+    color: #FFEB3B; /* Kuning cerah */
+}
 
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            background-color: var(--light-text);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            min-width: 180px;
-            z-index: 10;
-            border-radius: 5px;
-            overflow: hidden;
-            padding: 10px 0;
-        }
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #FFFFFF; /* Putih */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    min-width: 180px;
+    z-index: 10;
+    border-radius: 5px;
+    overflow: hidden;
+    padding: 10px 0;
+}
 
-        .dropdown:hover .dropdown-menu {
-            display: block;
-        }
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
 
-        .dropdown-menu a {
-            color: var(--dark-text);
-            padding: 10px 20px;
-            display: block;
-        }
+.dropdown-menu a {
+    color: #212121; /* Abu gelap */
+    padding: 10px 20px;
+    display: block;
+}
 
-        .dropdown-menu a:hover {
-            background-color: var(--light-bg);
-            color: var(--accent-color);
-        }
+.dropdown-menu a:hover {
+    background-color: #f4dd0eff; /* Kuning pastel */
+    color: #F48FB1; /* Pink lembut */
+}
 
         /* Hero Section */
         .hero-section {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1920x800?text=Akuntansi+Perusahaan') no-repeat center center/cover; /* Ganti dengan gambar yang relevan */
-            color: var(--light-text);
-            text-align: center;
-            padding: 100px 20px;
-            border-bottom-left-radius: 20px;
-            border-bottom-right-radius: 20px;
+        background: linear-gradient(to bottom,#FFFFFF(13, 71, 161, 0.1), rgba(13, 71, 161, 0.5)),
+            url('/img/Kinay.jpg') no-repeat center center/cover;
+        color: var(--light-text);
+        text-align: center;
+        padding: 100px 20px;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
         }
 
         .hero-section h1 {
@@ -308,75 +403,77 @@
 
 
         /* Footer */
-        .main-footer {
-            background-color: var(--primary-color);
-            color: var(--light-text);
-            padding: 60px 0 20px;
-            font-size: 0.9em;
-        }
+.main-footer {
+    background-color: #F8BBD0; /* Pink pastel */
+    color: #FFFFFF; /* Putih */
+    padding: 60px 0 20px;
+    font-size: 0.9em;
+}
 
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-        }
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
 
-        .footer-col h4 {
-            color: var(--light-text);
-            margin-bottom: 20px;
-            font-size: 1.2em;
-        }
+.footer-col h4 {
+    color: #FFFFFF; /* Putih */
+    margin-bottom: 20px;
+    font-size: 1.2em;
+}
 
-        .footer-col ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 
-        .footer-col ul li {
-            margin-bottom: 10px;
-        }
+.footer-col ul li {
+    margin-bottom: 10px;
+}
 
-        .footer-col ul li a {
-            color: var(--light-text);
-            opacity: 0.8;
-        }
+.footer-col ul li a {
+    color: #FFFFFF; /* Putih */
+    opacity: 0.8;
+}
 
-        .footer-col ul li a:hover {
-            opacity: 1;
-            color: var(--accent-color);
-        }
+.footer-col ul li a:hover {
+    opacity: 1;
+    color: #FFEBEE; /* Putih pink soft */
+}
 
-        .footer-col p {
-            margin-bottom: 10px;
-            opacity: 0.8;
-        }
+.footer-col p {
+    margin-bottom: 10px;
+    opacity: 0.8;
+    color: #FFFFFF;
+}
 
-        .footer-col i {
-            margin-right: 8px;
-            color: var(--accent-color);
-        }
+.footer-col i {
+    margin-right: 8px;
+    color: #FFFFFF; /* Ikon putih */
+}
 
-        .social-icons a {
-            color: var(--light-text);
-            font-size: 1.5em;
-            margin-right: 15px;
-            opacity: 0.8;
-        }
+.social-icons a {
+    color: #FFFFFF; /* Putih */
+    font-size: 1.5em;
+    margin-right: 15px;
+    opacity: 0.8;
+}
 
-        .social-icons a:hover {
-            color: var(--accent-color);
-            opacity: 1;
-        }
+.social-icons a:hover {
+    color: #FFEBEE; /* Pink very soft */
+    opacity: 1;
+}
 
-        .footer-bottom {
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 20px;
-            margin-top: 20px;
-            opacity: 0.7;
-        }
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 1);
+    padding-top: 20px;
+    margin-top: 20px;
+    opacity: 0.7;
+    color: #FFFFFF;
+}
 
         /* Responsive adjustments */
         @media (max-width: 768px) {
@@ -463,7 +560,7 @@
      <nav class="navbar">
         <div class="container">
             <!-- <a href="{{ url('/') }}" class="navbar-brand">
-                <img src="{{ asset('img/logo.png') }}" alt="Nama Perusahaan Logo">
+                <img src="{{ asset('img/Kinay.jpg') }}" alt="Nama Perusahaan Logo">
             </a> -->
             <button class="mobile-menu-toggle" aria-label="Toggle navigation">
                 <i class="fas fa-bars"></i>
@@ -517,8 +614,8 @@
     <main class="content-wrapper">
         <section class="hero-section">
             <div class="container">
-                <h1>Solusi Akuntansi Terpercaya untuk Masa Depan Keuangan Anda</h1>
-                <p>Membantu bisnis Anda tumbuh dengan layanan akuntansi, pajak, dan konsultasi profesional.</p>
+                <h1>NailArt+</h1>
+                <p>Tren nail art + tutorial + booking salon.</p>
                 <div class="hero-buttons">
                     <a href="{{ url('/konsultasi') }}" class="btn btn-primary btn-large">Mulai Konsultasi Gratis</a>
                     <a href="{{ url('/layanan') }}" class="btn btn-secondary btn-large">Lihat Layanan Kami</a>
@@ -532,13 +629,13 @@
                 <div class="service-cards">
                     <div class="service-card">
                         <i class="fas fa-chart-line icon"></i>
-                        <h3>Konsultasi Pajak</h3>
-                        <p>Optimalkan kewajiban pajak Anda dengan panduan ahli kami.</p>
+                        <h3>Konsultasi Perjalanan</h3>
+                        <p>Membantu merencanakan dan mengatur perjalanan wisata.</p>
                     </div>
                     <div class="service-card">
                         <i class="fas fa-book icon"></i>
                         <h3>Pembukuan & Laporan Keuangan</h3>
-                        <p>Catatan keuangan akurat untuk keputusan bisnis yang lebih baik.</p>
+                        <p>Catatan keuangan akurat untuk mengetahui kondisi keuangan yang akurat.</p>
                     </div>
                     <div class="service-card">
                         <i class="fas fa-magnifying-glass-dollar icon"></i>
@@ -574,42 +671,71 @@
                 </div>
             </div>
         </section>
+                <!-- Profil Section -->
+        <section class="about-me">
+            <div class="container about-container">
+                <div class="about-photo">
+                    <img src="/img/.jpg" alt="Foto Profil">
+                </div>
+                <div class="about-content">
+                    <h2>Profil</h2>
+                    <p>
+                        Halo! Nama saya <strong>Anisa Bela</strong>. Saya seorang 
+                        <strong>Mahasiswa Universitas Hang Tuah Pekanbaru</strong> yang berlokasi di Pekanbaru, Riau.
+                        Dengan Program Studi Sistem Informasi di bidang pengembangan web, saya memiliki 
+                        keahlian dalam membangun situs web modern, fungsional, dan premium.
+                    </p>
 
-        <section class="call-to-action">
-            <div class="container">
-                <h2>Siap Mengelola Keuangan Anda dengan Lebih Baik?</h2>
-                <p>Hubungi kami hari ini untuk konsultasi gratis dan temukan bagaimana kami dapat membantu.</p>
-                <a href="{{ url('/kontak') }}" class="btn btn-primary btn-large">Hubungi Kami Sekarang</a>
-            </div>
+                    <div class="about-details">
+                        <p><strong>Name:</strong> Anisa Bela</p>
+                        <p><strong>Phone:</strong> +6282285381544</p>
+                        <p><strong>Experience:</strong> 5 Years</p>
+                        <p><strong>Age:</strong> 20</p>
+                        <p><strong>Address:</strong> Pekanbaru, Riau</p>
+                    </div>
         </section>
-    </main>
+<section class="call-to-action">
+    <div class="container">
+        <h2>Ingin Tampil dengan Nail Art yang Lebih Cantik?</h2>
+        <p>Dapatkan inspirasi, tutorial, dan booking salon nail art dengan mudah hanya dalam satu aplikasi.</p>
+        <a href="{{ url('/kontak') }}" class="btn btn-primary btn-large">Mulai Nail Art Sekarang</a>
+    </div>
+</section>
+
 
     <footer class="main-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4>Nama Perusahaan Akuntansi Anda</h4>
-                    <p>Solusi keuangan terpercaya untuk bisnis Anda.</p>
-                    <div class="social-icons">
-                        <a href="#"><i class="fab fa-linkedin"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    </div>
+    <div class="container">
+        <div class="footer-grid">
+
+            <div class="footer-col">
+                <h4>Nailify Studio</h4>
+                <p>Tampil cantik dengan nail art modern, desain estetik, dan layanan profesional.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
                 </div>
-                <div class="footer-col">
-                    <h4>Link Cepat</h4>
-                    <ul>
-                        <li><a href="{{ url('/') }}">Beranda</a></li>
-                        <li><a href="{{ url('/layanan') }}">Layanan</a></li>
-                        <li><a href="{{ url('/tentang-kami') }}">Tentang Kami</a></li>
-                        <li><a href="{{ url('/blog') }}">Blog</a></li>
-                    </ul>
-                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Menu Utama</h4>
+                <ul>
+                    <li><a href="{{ url('/') }}">Beranda</a></li>
+                    <li><a href="{{ url('/layanan') }}">Layanan Nail Art</a></li>
+                    <li><a href="{{ url('/galeri') }}">Galeri Desain</a></li>
+                    <li><a href="{{ url('/tutorial') }}">Tutorial Nail Art</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
                 <div class="footer-col">
                     <h4>Hubungi Kami</h4>
-                    <p><i class="fas fa-map-marker-alt"></i> Alamat Lengkap Anda</p>
-                    <p><i class="fas fa-phone"></i> +62 XXXX XXXX XXXX</p>
-                    <p><i class="fas fa-envelope"></i> info@perusahaananda.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Aik Karang, Belitung</p>
+                    <p><i class="fas fa-phone"></i> +62 831 8384 8066</p>
+                    <p><i class="fas fa-envelope"></i> @tourxtravel.com</p>
                 </div>
             </div>
             <div class="footer-bottom">

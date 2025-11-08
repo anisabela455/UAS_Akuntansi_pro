@@ -1,36 +1,40 @@
 @extends('layouts.app')
-
 @section('title', 'Tambah Produk')
 
 @section('content')
 <div class="container">
-    <br>
-    <h4>Tambah Produk</h4>
-    <form action="{{ route('produk.store') }}" method="POST">
+    <h4 class="mb-4">Tambah Produk</h4>
+
+    <form method="POST" action="{{ route('produk.store') }}">
         @csrf
 
         <div class="mb-3">
             <label for="nama" class="form-label">Nama Produk</label>
-            <input type="text" class="form-control" name="nama" required>
+            <input type="text" name="nama" class="form-control" required placeholder="Masukkan nama produk">
         </div>
 
         <div class="mb-3">
-            <label for="deskripsi" class="form-label">Deskripsi</label>
-            <textarea class="form-control" name="deskripsi"></textarea>
-        </div>
-
-        <div class="mb-3">
-            <label for="stok" class="form-label">Stok</label>
-            <input type="number" class="form-control" name="stok" value="0" required>
+            <label for="kategori" class="form-label">Kategori</label>
+            <input type="text" name="kategori" class="form-control" required placeholder="Masukkan kategori produk">
         </div>
 
         <div class="mb-3">
             <label for="harga" class="form-label">Harga</label>
-            <input type="number" class="form-control" name="harga" required>
+            <input type="number" step="0.01" name="harga" class="form-control" required placeholder="Masukkan harga produk">
         </div>
 
-        <button type="submit" class="btn btn-success">Simpan</button>
-        <a href="{{ route('produk.index') }}" class="btn btn-secondary">Kembali</a>
+        <div class="mb-3">
+            <label for="stok" class="form-label">Stok</label>
+            <input type="number" name="stok" class="form-control" required placeholder="Masukkan jumlah stok produk">
+        </div>
+
+        <div class="mb-3">
+            <label for="deskripsi" class="form-label">Deskripsi</label>
+            <textarea name="deskripsi" class="form-control" rows="3" placeholder="Masukkan deskripsi produk"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Simpan</button>
+        <a href="{{ route('produk.index') }}" class="btn btn-secondary">Batal</a>
     </form>
 </div>
 @endsection
